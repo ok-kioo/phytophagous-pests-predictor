@@ -1,5 +1,5 @@
-from keras.models import load_model  # TensorFlow is required for Keras to work
-from PIL import Image, ImageOps  # Install pillow instead of PIL
+from keras.models import load_model
+from PIL import Image, ImageOps
 import cv2
 import numpy as np
 import os
@@ -23,13 +23,11 @@ def menu():
 from PIL import Image
 
 def file():
-    # Replace this with the path to your image
     name = input("Digite o nome da Imagem selecionada: ")
     image_path = seek(name)
     if image_path:
-        # Open the image
+  
         with Image.open(image_path) as image:
-            # Convert the image to RGBA
             image = image.convert("RGBA")
             
             # Remove the alpha channel
@@ -39,13 +37,10 @@ def file():
             size = (224, 224)
             image = ImageOps.fit(image, size, Image.Resampling.LANCZOS)
 
-            # Convert the image to numpy array
             image_array = np.asarray(image)
 
-            # Normalize the image
             normalized_image_array = (image_array.astype(np.float32) / 127.5) - 1
 
-            # Load the image into the array
             data[0] = normalized_image_array
 
             # Predicts the model
@@ -54,7 +49,6 @@ def file():
             class_name = class_names[index]
             confidence_score = prediction[0][index]
 
-            # Print prediction and confidence score
             print("Class:", class_name[2:], end="")
             print("Confidence Score:", confidence_score)
     else:
@@ -92,7 +86,7 @@ def cam():
         if cv2.waitKey(1) & 0xFF == ord('q'):  # Pressione 'q' para sair do loop
             break
 
-    camera.release()  # Liberar a câmera após sair do loop
+    camera.release()
     cv2.destroyAllWindows()
 
 while(True):
